@@ -1,0 +1,25 @@
+﻿# Python environments
+.venv/
+.venv-1/
+venv/
+**/venv/
+**/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Logs and temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Old backup files
+*_backup.py
+*_before_*.py
