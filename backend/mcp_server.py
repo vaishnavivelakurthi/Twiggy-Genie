@@ -18,8 +18,7 @@ from mcp.server.fastmcp import FastMCP, Context
 # CONFIGURATION
 # --------------------------------------------------
 
-API_BASE_URL = "http://127.0.0.1:8000"
-
+API_BASE_URL = os.getenv("API_BASE_URL", "https://twiggy-genie-hxz4.onrender.com")
 mcp = FastMCP("Twiggy Genie Food Ordering")
 
 
@@ -372,6 +371,6 @@ async def cancel_order(
 # --------------------------------------------------
 
 if __name__ == "__main__":
-    mcp.settings.host = "127.0.0.1"
-    mcp.settings.port = 8001
+    mcp.settings.host = "0.0.0.0"
+    mcp.settings.port = int(os.environ.get("PORT", "8001"))
     mcp.run(transport="streamable-http")
