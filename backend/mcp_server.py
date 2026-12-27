@@ -12,6 +12,7 @@ from typing import Optional
 
 import httpx
 from mcp.server.fastmcp import FastMCP, Context
+from mcp.server.transport_security import TransportSecuritySettings
 
 
 # --------------------------------------------------
@@ -19,7 +20,16 @@ from mcp.server.fastmcp import FastMCP, Context
 # --------------------------------------------------
 
 API_BASE_URL = os.getenv("API_BASE_URL", "https://twiggy-genie-hxz4.onrender.com")
-mcp = FastMCP("Twiggy Genie Food Ordering")
+mcp = FastMCP(
+    "Twiggy Genie Food Ordering",
+    transport_security=TransportSecuritySettings(
+        allowed_hosts=[
+            "twiggy-genie-mcp-vmpu.onrender.com",
+            "twiggy-genie-mcp-vmpu.onrender.com:*",
+        ],
+        allowed_origins=[],
+    ),
+)
 
 
 # --------------------------------------------------
