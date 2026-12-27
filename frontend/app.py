@@ -17,8 +17,8 @@ from mcp.client.streamable_http import streamablehttp_client
 # CONFIGURATION
 # =========================================================
 
-API_URL = "http://127.0.0.1:8000"
-MCP_URL = "http://127.0.0.1:8001/mcp"
+API_URL = "https://twiggy-genie-hxz4.onrender.com"
+MCP_URL = "https://twiggy-genie-mcp-vmpu.onrender.com/mcp"
 TIMEOUT = 20.0
 IMAGE_HEIGHT = 190
 
